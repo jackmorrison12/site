@@ -69,10 +69,20 @@ export type Listening = {
   topAlbums: Album[];
 };
 
+/** A saved poster for a show or film watched recently (the image is a Vercel Blob copy). */
+export type Poster = {
+  type: 'movie' | 'show';
+  title: string;
+  slug: string | null;
+  posterUrl: string;
+  lastWatched: string;
+};
+
 export type NowData = {
   listening: Listening | null;
   watching: Watching | null;
   travel: Travel | null;
+  posters: Poster[] | null;
 };
 
 export type Album = { album: string; artist: string; count: number; imageUrl: string };

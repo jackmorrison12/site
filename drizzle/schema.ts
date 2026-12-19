@@ -95,3 +95,19 @@ export const traktHistory = pgTable('trakt_history', {
   slug: text('slug'),
   imdb: text('imdb'),
 });
+
+/** Posters pulsar saved to Vercel Blob for recently watched shows and films (Trakt forbids hotlinking). */
+export const traktPosters = pgTable(
+  'trakt_posters',
+  {
+    type: text('type').notNull(),
+    traktId: integer('trakt_id').notNull(),
+    title: text('title').notNull(),
+    slug: text('slug'),
+    posterUrl: text('poster_url').notNull(),
+    updatedAt: timestamp('updated_at', { withTimezone: true, mode: 'date' }).notNull(),
+  },
+  (table) => ({
+    pk: primaryKey({ columns: [table.type, table.traktId] }),
+  }),
+);

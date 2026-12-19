@@ -688,7 +688,13 @@
 /*  Claude's note and the wide travel card                                    */
 /* -------------------------------------------------------------------------- */
 
-/* Stacked: the note sits full width under the intro. */
+/* Claude's note with the poster shelf under it. Stacked: full width under the intro. */
+.noteWrap {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
 .scatter .noteWrap {
   grid-column: span 2;
 }
@@ -702,7 +708,7 @@
      steps aside rather than peeking out from under it. */
   .noteWrap {
     position: absolute;
-    top: 37%;
+    top: 33%;
     right: 17%;
     width: 29%;
     z-index: 3;
@@ -722,5 +728,13 @@
     width: 44%;
     max-height: 60%;
     top: 34%;
+  }
+}
+
+/* On a short desktop board the note and poster shelf reach down to where the
+   hint sits, so the hint steps out of the way. */
+@media (min-width: 75em) and (max-height: 860px) {
+  .gapHint {
+    display: none;
   }
 }

@@ -1,0 +1,71 @@
+/* A row of small posters taped to the cork, each tilted a little differently. */
+
+.shelf {
+  margin: 0;
+}
+
+.row {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.poster {
+  position: relative;
+  aspect-ratio: 2 / 3;
+  background: hsl(46, 60%, 97%);
+  padding: 3px;
+  box-shadow: 0 5px 10px rgba(0, 0, 0, 0.3);
+  rotate: -2deg;
+  transition: rotate 0.15s ease, translate 0.15s ease;
+
+  &:nth-child(2n) {
+    rotate: 2.5deg;
+  }
+
+  &:nth-child(3n) {
+    rotate: -0.5deg;
+  }
+
+  &:hover {
+    rotate: 0deg;
+    translate: 0 -3px;
+  }
+
+  a,
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  img {
+    object-fit: cover;
+  }
+}
+
+.tape {
+  position: absolute;
+  top: -7px;
+  left: 50%;
+  width: 34px;
+  height: 13px;
+  translate: -50% 0;
+  rotate: 3deg;
+  background: rgba(255, 255, 255, 0.6);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+  z-index: 1;
+}
+
+.caption {
+  margin-top: 8px;
+  font-family: var(--font-caveat), cursive;
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: hsl(46, 60%, 97%);
+  text-align: center;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+}
