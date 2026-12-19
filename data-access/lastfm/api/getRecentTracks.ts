@@ -1,5 +1,5 @@
 import 'server-only';
-import { LASTFM_BASE_URL } from './urls';
+import { buildLastFmUrl, redactLastFmUrl } from './urls';
 import { z } from 'zod';
 import _ from 'lodash';
 
@@ -74,20 +74,19 @@ const recentTracksSchema = Track.or(
 );
 
 export const getRecentTracks = async ({ user = 'jackmorrison12', limit, page, from, to }: RecentTracksRequest) => {
-  const url = `${LASTFM_BASE_URL}?method=user.getrecenttracks
-    &user=${user}
-    &api_key=${process.env.LASTFM_API_KEY}
-    &format=json
-    &extended=1
-    ${limit ? `&limit=${limit}` : ''}
-    ${page ? `&page=${page}` : ''}
-    ${from ? `&from=${Math.floor(from.getTime() / 1000)}` : ''}
-    ${to ? `&to=${to.toISOString()}` : ''}`;
+  const url = buildLastFmUrl('user.getrecenttracks', {
+    user,
+    extended: 1,
+    limit: limit || undefined,
+    page: page || undefined,
+    from: from ? Math.floor(from.getTime() / 1000) : undefined,
+    to: to ? to.toISOString() : undefined,
+  });
 
   const res = await fetch(url, { next: { revalidate: 60 * 3 } });
 
   if (!res.ok) {
-    console.error(`Failed to fetch recent tracks: ${JSON.stringify(res)}`);
+    console.error(`Failed to fetch recent tracks: ${res.status} ${res.statusText} (${redactLastFmUrl(url)})`);
     throw new Error('Failed to fetch recent tracks');
   }
 

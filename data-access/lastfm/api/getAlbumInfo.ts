@@ -1,5 +1,5 @@
 import 'server-only';
-import { LASTFM_BASE_URL } from './urls';
+import { buildLastFmUrl, redactLastFmUrl } from './urls';
 import { z } from 'zod';
 import _ from 'lodash';
 
@@ -46,19 +46,20 @@ const albumInfoSchema = z.object({
 });
 
 export const getAlbumInfo = async (req: AlbumInfoRequest) => {
-  const url = `${LASTFM_BASE_URL}?method=album.getinfo
-    &username=${req.username ?? 'Jackmorrison12'}
-&autocorrect=1
-&api_key=${process.env.LASTFM_API_KEY}
-&format=json
-${'mbid' in req ? `&mbid=${req.mbid}` : ''}
-${'album' in req ? `&album=${req.album}` : ''}
-${'artist' in req ? `&artist=${req.artist}` : ''}`;
+  const url = buildLastFmUrl('album.getinfo', {
+    username: req.username ?? 'Jackmorrison12',
+    autocorrect: 1,
+    mbid: 'mbid' in req ? req.mbid : undefined,
+    album: 'album' in req ? req.album : undefined,
+    artist: 'artist' in req ? req.artist : undefined,
+  });
 
   const res = await fetch(url, { next: { revalidate: 60 * 60 } });
 
   if (!res.ok) {
-    console.error(`Failed to fetch album info for ${JSON.stringify(req)}: ${JSON.stringify(res)}`);
+    console.error(
+      `Failed to fetch album info for ${JSON.stringify(req)}: ${res.status} ${res.statusText} (${redactLastFmUrl(url)})`,
+    );
     throw new Error(`Failed to fetch album info for ${JSON.stringify(req)}`);
   }
 
