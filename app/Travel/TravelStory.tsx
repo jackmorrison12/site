@@ -21,7 +21,7 @@ const TravelStoryAsync = async () => {
   const last = travel.lastFlight;
 
   return (
-    <>
+    <div className={styles.onPaper}>
       <WorldMap routes={travel.routes} places={travel.places} />
       <p className={styles.caption}>
         {plural(travel.flights, 'flight')}
@@ -29,6 +29,6 @@ const TravelStoryAsync = async () => {
         {laps >= 1 ? ` (${laps.toFixed(1)} times round the Earth)` : ''}.
         {last && ` Most recently ${last.from.city} to ${last.to.city}, ${shortDate(last.departureDate)}.`}
       </p>
-    </>
+    </div>
   );
 };

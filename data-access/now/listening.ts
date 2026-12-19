@@ -26,7 +26,7 @@ export async function getListening(now = new Date()): Promise<Listening | null> 
   };
 }
 
-export const ALBUM_GRID_SIZE = 9;
+export const ALBUM_GRID_SIZE = 8;
 
 /** Last.fm's grey star, which it returns when it has no art. */
 const LASTFM_NO_ART = '2a96cbd8b46e442fc41c2b86b821562f';
