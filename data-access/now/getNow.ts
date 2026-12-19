@@ -12,7 +12,7 @@ async function safely<T>(load: () => Promise<T | null>): Promise<T | null> {
   try {
     return await load();
   } catch (e) {
-    console.error('now page section failed', e);
+    console.error('homepage now section failed', e);
     return null;
   }
 }
@@ -27,7 +27,7 @@ async function computeNow(): Promise<NowData> {
 }
 
 /** Cached with the homepage feed: same 12 hour refresh, and purging the feed tag clears it too. */
-export const getNow = unstable_cache(computeNow, ['now-page'], {
+export const getNow = unstable_cache(computeNow, ['homepage-now'], {
   tags: [FEED_CACHE_TAG],
   revalidate: 60 * 60 * 12,
 });

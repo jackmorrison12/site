@@ -17,6 +17,12 @@ type Props = {
   topTrackSlot: ReactNode;
   /** Server-rendered Last.fm stats shown inside the music story card. */
   musicStatsSlot: ReactNode;
+  /** Server-rendered cover grid of this month's albums, under the music stats. */
+  albumsSlot: ReactNode;
+  /** Server-rendered flights map and numbers for the travel story card. */
+  travelSlot: ReactNode;
+  /** Server-rendered note in Claude's voice about what I'm up to right now. */
+  noteSlot: ReactNode;
   /** Server-rendered contribution graph shown inside the open-source story card. */
   contributionsCardSlot: ReactNode;
   /** The CartoonAvatar, pinned centre-left of the board. */
@@ -36,6 +42,9 @@ export const Corkboard = ({
   onSelect,
   topTrackSlot,
   musicStatsSlot,
+  albumsSlot,
+  travelSlot,
+  noteSlot,
   contributionsCardSlot,
   children,
 }: Props) => {
@@ -63,7 +72,7 @@ export const Corkboard = ({
             key={active}
             ref={cardRef}
             id="story-card"
-            className={styles.storyCard}
+            className={active === 'plane' ? `${styles.storyCard} ${styles.storyCardWide}` : styles.storyCard}
             role="region"
             aria-label={TILE_LABELS[active]}
             aria-live="polite"
@@ -80,6 +89,8 @@ export const Corkboard = ({
               <TileContent
                 active={active}
                 musicStatsSlot={musicStatsSlot}
+                albumsSlot={albumsSlot}
+                travelSlot={travelSlot}
                 contributionsCardSlot={contributionsCardSlot}
               />
             </div>
@@ -92,10 +103,13 @@ export const Corkboard = ({
           <span className={styles.pin} />
           <h3>Hey, I&apos;m Jack! 👋</h3>
           <p>
-            Software Engineer @ Bloomberg, Imperial grad. Grew up in the UK, now living in NY 🗽. 
-            Into music, travel & throwing myself out of planes for fun! 🪂
+            Software Engineer @ Bloomberg, Imperial grad. Grew up in the UK, now living in NY 🗽. Into music, travel &
+            throwing myself out of planes for fun! 🪂
           </p>
         </div>
+
+        {/* in the gap on wide boards (making way for an open story), under the intro when stacked */}
+        <div className={active ? `${styles.noteWrap} ${styles.noteWrapCovered}` : styles.noteWrap}>{noteSlot}</div>
 
         {PHOTOS.map((photo) => (
           <div key={photo.src.src} className={`${styles.polaroid} ${photo.className}`}>

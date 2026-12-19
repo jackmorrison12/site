@@ -65,6 +65,8 @@ export type Listening = {
   last30: { listens: number; artists: number; tracks: number };
   topArtists: { artist: string; count: number; imageUrl: string | null }[];
   topTracks: { name: string; artist: string; count: number; imageUrl: string | null }[];
+  /** The most played albums of the last 30 days that have cover art. */
+  topAlbums: Album[];
 };
 
 export type NowData = {
@@ -72,3 +74,5 @@ export type NowData = {
   watching: Watching | null;
   travel: Travel | null;
 };
+
+export type Album = { album: string; artist: string; count: number; imageUrl: string };

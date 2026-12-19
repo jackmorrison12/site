@@ -1,0 +1,45 @@
+/* A slip of notepaper taped to the cork, with Claude's signature. Colours are
+   the corkboard's own paper and ink (see Corkboard.module.scss), so it reads as
+   one more thing pinned up rather than a widget. */
+
+.note {
+  position: relative;
+  padding: 18px 20px 14px;
+  background-color: hsl(258, 60%, 96%);
+  background-image: repeating-linear-gradient(to bottom, transparent 0 25px, rgba(110, 90, 180, 0.14) 25px 26px);
+  color: hsl(220, 22%, 20%);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.28);
+  rotate: 1.5deg;
+}
+
+.tape {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  width: 84px;
+  height: 22px;
+  translate: -50% 0;
+  rotate: -4deg;
+  background: rgba(255, 255, 255, 0.55);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+}
+
+.text {
+  margin: 0;
+  font-family: var(--font-caveat), cursive;
+  font-size: 1.3rem;
+  font-weight: 600;
+  line-height: 26px;
+}
+
+.signature {
+  margin: 4px 0 0;
+  text-align: right;
+  font-family: var(--font-caveat), cursive;
+  font-size: 1.15rem;
+  color: hsl(258, 40%, 45%);
+
+  &::before {
+    content: '– ';
+  }
+}

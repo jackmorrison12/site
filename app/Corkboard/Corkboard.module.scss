@@ -683,3 +683,44 @@
     pointer-events: none;
   }
 }
+
+/* -------------------------------------------------------------------------- */
+/*  Claude's note and the wide travel card                                    */
+/* -------------------------------------------------------------------------- */
+
+/* Stacked: the note sits full width under the intro. */
+.scatter .noteWrap {
+  grid-column: span 2;
+}
+
+.noteWrap:empty {
+  display: none;
+}
+
+@media (min-width: 75em) {
+  /* In the gap above the hint; an open story card takes the gap, so the note
+     steps aside rather than peeking out from under it. */
+  .noteWrap {
+    position: absolute;
+    top: 37%;
+    right: 17%;
+    width: 29%;
+    z-index: 3;
+  }
+
+  .noteWrapCovered {
+    display: none;
+  }
+
+  .gapHint {
+    top: auto;
+    bottom: 9%;
+  }
+
+  /* The travel card carries the map, so it takes more of the board. */
+  .storyCardWide {
+    width: 44%;
+    max-height: 60%;
+    top: 34%;
+  }
+}

@@ -1,8 +1,7 @@
 /* On a phone the whole world at screen width makes every route a hairline, so
-   the map runs edge to edge across the card and scrolls sideways at a size
-   where the routes can be told apart. From tablet width it fits as before. */
+   the map scrolls sideways at a size where the routes can be told apart. From
+   tablet width it fits. */
 .frame {
-  margin: 0 -20px;
   overflow-x: auto;
   overscroll-behavior-x: contain;
   scrollbar-width: none;
@@ -32,7 +31,6 @@
   }
 
   .frame {
-    margin: 0;
     overflow: visible;
   }
 
@@ -66,4 +64,9 @@
   fill: var(--colours_secondary_default);
   stroke: var(--colours_background_default);
   stroke-width: 1;
+}
+
+.caption {
+  margin: 8px 0 0;
+  font-size: var(--fontSizes_small);
 }
