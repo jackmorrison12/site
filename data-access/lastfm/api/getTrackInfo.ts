@@ -1,5 +1,5 @@
 import 'server-only';
-import { LASTFM_BASE_URL } from './urls';
+import { buildLastFmUrl, redactLastFmUrl } from './urls';
 import { z } from 'zod';
 import _ from 'lodash';
 
@@ -44,19 +44,20 @@ const trackInfoSchema = z.object({
 });
 
 export const getTrackInfo = async (req: TrackInfoRequest) => {
-  const url = `${LASTFM_BASE_URL}?method=track.getinfo
-    &username=${req.username ?? 'Jackmorrison12'}
-&autocorrect=1
-&api_key=${process.env.LASTFM_API_KEY}
-&format=json
-${'mbid' in req ? `&mbid=${req.mbid}` : ''}
-${'track' in req ? `&track=${req.track}` : ''}
-${'artist' in req ? `&artist=${req.artist}` : ''}`;
+  const url = buildLastFmUrl('track.getinfo', {
+    username: req.username ?? 'Jackmorrison12',
+    autocorrect: 1,
+    mbid: 'mbid' in req ? req.mbid : undefined,
+    track: 'track' in req ? req.track : undefined,
+    artist: 'artist' in req ? req.artist : undefined,
+  });
 
   const res = await fetch(url, { next: { revalidate: 60 * 60 } });
 
   if (!res.ok) {
-    console.error(`Failed to fetch track info for ${JSON.stringify(req)}: ${JSON.stringify(res)}`);
+    console.error(
+      `Failed to fetch track info for ${JSON.stringify(req)}: ${res.status} ${res.statusText} (${redactLastFmUrl(url)})`,
+    );
     throw new Error(`Failed to fetch track info for ${JSON.stringify(req)}`);
   }
 
