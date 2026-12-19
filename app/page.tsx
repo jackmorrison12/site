@@ -4,12 +4,18 @@ import { Timeline, TimelineSkeleton } from './Timeline/Timeline';
 import { HomeLayout } from './HomeLayout';
 import { MusicStats } from './MusicStats';
 import { TopTrack } from './TopTrack';
+import { ClaudeNote } from './ClaudeNote/ClaudeNote';
+import { TravelStory } from './Travel/TravelStory';
+import { AlbumGrid } from './Albums/AlbumGrid';
 
 export default function Page() {
   return (
     <HomeLayout
       topTrackSlot={<TopTrack />}
       musicStatsSlot={<MusicStats />}
+      albumsSlot={<AlbumGrid />}
+      travelSlot={<TravelStory />}
+      noteSlot={<ClaudeNote />}
       contributionsSlot={<ContributionGraph />}
       contributionsCardSlot={<ContributionGraph variant="card" />}
       feedSlot={

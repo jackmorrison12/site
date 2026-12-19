@@ -31,17 +31,22 @@ type Props = {
   active: HotspotId;
   /** Server-rendered Last.fm stats for the music card. */
   musicStatsSlot?: ReactNode;
+  /** Server-rendered album cover grid for the music card. */
+  albumsSlot?: ReactNode;
+  /** Server-rendered flights map for the travel card. */
+  travelSlot?: ReactNode;
   /** Server-rendered GitHub contribution graph for the open-source card. */
   contributionsCardSlot?: ReactNode;
 };
 
-export const TileContent = ({ active, musicStatsSlot, contributionsCardSlot }: Props) => {
+export const TileContent = ({ active, musicStatsSlot, albumsSlot, travelSlot, contributionsCardSlot }: Props) => {
   switch (active) {
     case 'headphones':
       return (
         <Link href={`/wrapped/${new Date().getFullYear()}`} className={styles.contentLink}>
           <h2>Listening</h2>
           {musicStatsSlot}
+          {albumsSlot}
           <span className={styles.cta}>See my listening wrapped →</span>
         </Link>
       );
@@ -98,8 +103,8 @@ export const TileContent = ({ active, musicStatsSlot, contributionsCardSlot }: P
           <h2>{NUM_SKYDIVES} skydives and counting</h2>
           <p>
             That&apos;s the equivalent of{' '}
-            <strong>{((NUM_SKYDIVES * 15000) / FT_IN_MARATHON).toFixed(2)} marathons</strong> in vertical
-            descent — though, to be fair, I cheat a bit by using gravity.
+            <strong>{((NUM_SKYDIVES * 15000) / FT_IN_MARATHON).toFixed(2)} marathons</strong> in vertical descent —
+            though, to be fair, I cheat a bit by using gravity.
           </p>
           <p className={styles.muted}>British A licence.</p>
         </div>
@@ -109,7 +114,8 @@ export const TileContent = ({ active, musicStatsSlot, contributionsCardSlot }: P
       return (
         <div className={styles.contentBlock}>
           <h2>{NUM_COUNTRIES} countries</h2>
-          <p>I try to use my time off well.</p>
+          <p>I try to use my time off well. Here&apos;s everywhere I&apos;ve flown.</p>
+          {travelSlot}
         </div>
       );
 
