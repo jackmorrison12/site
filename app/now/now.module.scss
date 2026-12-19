@@ -6,7 +6,7 @@
 .layout {
   display: grid;
   gap: 10px;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   grid-template-areas:
     'listening'
     'watching'
@@ -103,7 +103,9 @@ a.feature:hover {
 .columns {
   display: grid;
   gap: 16px;
-  grid-template-columns: 1fr;
+  /* minmax(0, …) so a long track name ellipses instead of widening the column
+     and pushing the play counts off the card on a phone. */
+  grid-template-columns: minmax(0, 1fr);
 }
 
 .list {
@@ -189,7 +191,7 @@ a.feature:hover {
 /* Tablet */
 @media (min-width: 48em) {
   .columns {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .stats {
@@ -204,7 +206,7 @@ a.feature:hover {
 /* Desktop */
 @media (min-width: 62em) {
   .layout {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     grid-template-areas:
       'listening watching'
       'travel    travel';
