@@ -1,5 +1,5 @@
 import 'server-only';
-import { LASTFM_BASE_URL } from './urls';
+import { buildLastFmUrl, redactLastFmUrl } from './urls';
 import { z } from 'zod';
 import _ from 'lodash';
 
@@ -48,19 +48,18 @@ const topTracksSchema = z.object({
 });
 
 export const getTopTracks = async ({ user = 'jackmorrison12', period, limit, page }: TopTracksRequest) => {
-  const url = `${LASTFM_BASE_URL}?method=user.gettoptracks
-    &user=${user}
-    &api_key=${process.env.LASTFM_API_KEY}
-    &format=json
-    ${period ? `&period=${period}` : ''}
-    ${limit ? `&limit=${limit}` : ''}
-    ${page ? `&page=${page}` : ''}`;
+  const url = buildLastFmUrl('user.gettoptracks', {
+    user,
+    period,
+    limit: limit || undefined,
+    page: page || undefined,
+  });
 
   const res = await fetch(url, { next: { revalidate: 60 * 3 } });
 
   if (!res.ok) {
-    console.error(`Failed to fetch top tracks: ${JSON.stringify(res)}`);
-    throw new Error(`Failed to fetch top tracks: ${JSON.stringify(res)}`);
+    console.error(`Failed to fetch top tracks: ${res.status} ${res.statusText} (${redactLastFmUrl(url)})`);
+    throw new Error(`Failed to fetch top tracks: ${res.status} ${res.statusText}`);
   }
 
   const parsedResult = topTracksSchema.safeParse(await res.json());
