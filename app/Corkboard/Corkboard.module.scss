@@ -385,7 +385,7 @@
 /* Dynamic Last.fm stats on the music card */
 .statGrid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 12px 16px;
   margin: 2px 0;
 }
@@ -578,7 +578,7 @@
 
 .scatter {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 18px 14px;
   align-items: start;
   padding: 6px 4px;
