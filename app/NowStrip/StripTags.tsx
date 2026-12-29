@@ -17,9 +17,32 @@ type Tag = Extract<StripItem, { kind: 'tag' }>;
  * changes with the song and goes once Last.fm stops saying it's playing.
  */
 export const StripTags = ({ tags }: { tags: Tag[] }) => {
+  // eslint-disable-line
   const [playing, setPlaying] = useState<Extract<NowPlaying, { playing: true }> | null>(null);
 
+  const [demo, setDemo] = useState<Tag[] | null>(null);
+
   useEffect(() => {
+    if (window.location.hostname.endsWith('.vercel.app') && window.location.search.includes('strip-demo')) {
+      const long = window.location.search.includes('strip-demo=long');
+      setPlaying({
+        playing: true,
+        title: long ? 'Everything I Wanted (Live From The Eternal Sunshine Tour)' : 'Stained',
+        artist: long ? 'Florence + The Machine' : 'Selena Gomez',
+        url: null,
+      });
+      setDemo([
+        { kind: 'tag', label: 'On repeat', title: 'KATSEYE', href: null },
+        { kind: 'tag', label: 'Watching', title: 'VisionQuest', href: null },
+        {
+          kind: 'tag',
+          label: 'Just watched',
+          title: long ? 'The Hunger Games: Sunrise on the Reaping' : 'Wicked',
+          href: null,
+        },
+      ]);
+      return;
+    }
     let cancelled = false;
     const check = async () => {
       if (document.visibilityState !== 'visible') return;
@@ -43,6 +66,7 @@ export const StripTags = ({ tags }: { tags: Tag[] }) => {
     };
   }, []);
 
+  if (demo) tags = demo;
   if (!playing && tags.length === 0) return null;
 
   return (
