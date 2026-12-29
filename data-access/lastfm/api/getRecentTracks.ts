@@ -9,7 +9,11 @@ type RecentTracksRequest = {
   page?: number;
   from?: Date;
   to?: Date;
-  /** Seconds Next may reuse the response for. The homepage's live "playing now" check asks for less. */
+  /**
+   * Seconds Next may reuse the response for, or 0 to always ask Last.fm. Next
+   * serves an expired entry once while it refreshes, so the homepage's live
+   * "playing now" check uses 0 and leaves sharing to the CDN.
+   */
   revalidate?: number;
 };
 
@@ -92,7 +96,7 @@ export const getRecentTracks = async ({
     to: to ? to.toISOString() : undefined,
   });
 
-  const res = await fetch(url, { next: { revalidate } });
+  const res = await fetch(url, revalidate === 0 ? { cache: 'no-store' } : { next: { revalidate } });
 
   if (!res.ok) {
     console.error(`Failed to fetch recent tracks: ${res.status} ${res.statusText} (${redactLastFmUrl(url)})`);
