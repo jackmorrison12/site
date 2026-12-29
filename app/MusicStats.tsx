@@ -1,4 +1,6 @@
 import { Suspense } from 'react';
+import { unstable_cache } from 'next/cache';
+import { FEED_CACHE_TAG } from 'data-access/feed/getMonthSummaries';
 import styles from './Corkboard/Corkboard.module.scss';
 import { getListeningPatterns, getSummaryStats, getTopArtists, reportTz, yearRange } from './wrapped/data';
 
@@ -8,6 +10,32 @@ const formatHour = (hour: number) => {
   return `${twelve}${suffix}`;
 };
 
+/**
+ * The homepage re-renders up to every 3 minutes, and each query keeps the
+ * database awake for another 5, so the stats are cached like the timeline.
+ * Called with the year, which makes it part of the cache key.
+ */
+const getMusicStats = unstable_cache(
+  async (year: number) => {
+    const range = yearRange(year);
+    const [summary, topArtists, patterns] = await Promise.all([
+      getSummaryStats(range),
+      getTopArtists(range, 1),
+      getListeningPatterns(range, reportTz(year)),
+    ]);
+    // Throwing keeps an empty result out of the cache, so it's retried next render.
+    if (!summary.totalListens) throw new Error(`No listens recorded for ${year}`);
+
+    const peak = patterns.byHour.reduce<{ hour: number; count: number } | null>(
+      (best, row) => (!best || row.count > best.count ? row : best),
+      null,
+    );
+    return { summary, topArtist: topArtists[0]?.artist, peakHour: peak?.hour };
+  },
+  ['homepage-music-stats'],
+  { tags: [FEED_CACHE_TAG], revalidate: 60 * 60 * 12 },
+);
+
 export const MusicStats = () => (
   <Suspense fallback={<div className={styles.statGrid} />}>
     <MusicStatsAsync />
@@ -16,30 +44,15 @@ export const MusicStats = () => (
 
 const MusicStatsAsync = async () => {
   const year = new Date().getFullYear();
-  const range = yearRange(year);
-  const tz = reportTz(year);
-
-  // The stats need the listens database; if it's unreachable the card falls
-  // back to the one thing that's true without it.
-  const fallback = <p>I scrobble everything I listen to.</p>;
 
   let stats;
   try {
-    const [summary, topArtists, patterns] = await Promise.all([
-      getSummaryStats(range),
-      getTopArtists(range, 1),
-      getListeningPatterns(range, tz),
-    ]);
-    const peak = patterns.byHour.reduce<{ hour: number; count: number } | null>(
-      (best, row) => (!best || row.count > best.count ? row : best),
-      null,
-    );
-    stats = { summary, topArtist: topArtists[0]?.artist, peakHour: peak?.hour };
+    stats = await getMusicStats(year);
   } catch {
-    return fallback;
+    // The stats need the listens database; if it's unreachable the card falls
+    // back to the one thing that's true without it.
+    return <p>I scrobble everything I listen to.</p>;
   }
-
-  if (!stats.summary.totalListens) return fallback;
 
   return (
     <div className={styles.statGrid}>
