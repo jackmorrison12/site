@@ -640,58 +640,58 @@
     width: 33%;
   }
 
-  /* Photo strip down the right edge, zigzagging so this week's songs fit in
-     between the photos; the story card gets the gap beside it. Each one sits
-     a little over the one above, so lower ones stack on top. */
+  /* Photo strip down the right edge, with this week's songs in a column of
+     their own just inside it, each between two photos. The story card gets the
+     gap beside them. */
   .musicWrap,
   .polaroid1,
   .polaroid2,
-  .polaroid3,
-  .song {
+  .polaroid3 {
     position: absolute;
-    width: 8%;
+    width: 8.4%;
+    z-index: 2;
   }
 
   .musicWrap {
     top: 2.5%;
     right: 1.2%;
     --rot: 3deg;
-    z-index: 2;
   }
 
   .polaroid1 {
-    top: 18%;
-    right: 5.4%;
+    top: 26.5%;
+    right: 1.6%;
     --rot: -3.5deg;
+  }
+
+  .polaroid2 {
+    top: 50.5%;
+    right: 1%;
+    --rot: 2.5deg;
+  }
+
+  .polaroid3 {
+    top: 74.5%;
+    right: 1.8%;
+    --rot: -2deg;
+  }
+
+  .song {
+    position: absolute;
+    width: 6.6%;
     z-index: 3;
   }
 
   .song1 {
-    top: 34%;
-    right: 1%;
-    --rot: 4deg;
-    z-index: 4;
-  }
-
-  .polaroid2 {
-    top: 50%;
-    right: 5.2%;
-    --rot: 2.5deg;
-    z-index: 5;
+    top: 37%;
+    right: 10.2%;
+    --rot: -5deg;
   }
 
   .song2 {
-    top: 65%;
-    right: 1.4%;
-    --rot: -4deg;
-    z-index: 6;
-  }
-
-  .polaroid3 {
-    top: 80%;
-    right: 5%;
-    --rot: -2deg;
-    z-index: 7;
+    top: 64%;
+    right: 10.4%;
+    --rot: 4deg;
   }
 
   /* The reserved gap — bare cork between the avatar and the photo strip */
