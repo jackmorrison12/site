@@ -601,6 +601,26 @@
   .song {
     padding: 0 8%;
   }
+
+  /* Photos and songs in a checkerboard, the songs in chart order. */
+  .polaroid1 {
+    order: 1;
+  }
+  .musicWrap {
+    order: 2;
+  }
+  .song1 {
+    order: 3;
+  }
+  .polaroid2 {
+    order: 4;
+  }
+  .polaroid3 {
+    order: 5;
+  }
+  .song2 {
+    order: 6;
+  }
 }
 
 .song:empty {
