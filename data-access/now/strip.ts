@@ -2,13 +2,9 @@ import type { Watching } from './now.types';
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 
-export type StripItem =
-  | { kind: 'playing'; label: string; title: string; artist: string; url: string | null }
-  | { kind: 'tag'; label: string; title: string; href: string | null };
+export type StripItem = { kind: 'tag'; label: string; title: string; href: string | null };
 
 export type StripInput = {
-  /** Last.fm's latest scrobble. `playing` is its live "now playing" flag. */
-  latestTrack: { name: string; artist: string; url: string | null; playing: boolean } | null;
   /** Most played artist of the last 30 days. */
   topArtist: string | null;
   watching: Watching | null;
@@ -18,23 +14,13 @@ export type StripInput = {
 const daysSince = (iso: string, now: Date) => (now.getTime() - new Date(iso).getTime()) / DAY_MS;
 
 /**
- * What hangs on the homepage strip: the song playing right now (only while
- * Last.fm says it's live), the month's most played artist, the show I'm
- * watching and a film I've just seen. Labels, not sentences, and nothing about
- * where I am.
+ * The slow-changing tags on the homepage strip: the month's most played artist,
+ * the show I'm watching and a film I've just seen. Labels, not sentences, and
+ * nothing about where I am. The live "Playing now" tag is added in the browser
+ * (app/NowStrip/StripTags.tsx).
  */
-export function buildStrip({ latestTrack, topArtist, watching, now = new Date() }: StripInput): StripItem[] {
+export function buildStrip({ topArtist, watching, now = new Date() }: StripInput): StripItem[] {
   const items: StripItem[] = [];
-
-  if (latestTrack?.playing) {
-    items.push({
-      kind: 'playing',
-      label: 'Playing now',
-      title: latestTrack.name,
-      artist: latestTrack.artist,
-      url: latestTrack.url,
-    });
-  }
 
   if (topArtist) items.push({ kind: 'tag', label: 'On repeat', title: topArtist, href: null });
 
