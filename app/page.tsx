@@ -4,7 +4,7 @@ import { Timeline, TimelineSkeleton } from './Timeline/Timeline';
 import { HomeLayout } from './HomeLayout';
 import { MusicStats } from './MusicStats';
 import { TopTrack } from './TopTrack';
-import { ClaudeNote } from './ClaudeNote/ClaudeNote';
+import { NowStrip } from './NowStrip/NowStrip';
 import { TravelStory } from './Travel/TravelStory';
 import { AlbumGrid } from './Albums/AlbumGrid';
 import { PosterShelf } from './PosterShelf/PosterShelf';
@@ -19,7 +19,7 @@ export default function Page() {
       travelSlot={<TravelStory />}
       noteSlot={
         <>
-          <ClaudeNote />
+          <NowStrip />
           <PosterShelf />
         </>
       }

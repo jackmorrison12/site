@@ -1,6 +1,6 @@
 import { Suspense } from 'react';
 import { getNow } from 'data-access/now/getNow';
-import { plural, shortDate } from 'data-access/now/format';
+import { plural } from 'data-access/now/format';
 import { WorldMap } from './WorldMap';
 import styles from './WorldMap.module.scss';
 
@@ -18,7 +18,6 @@ const TravelStoryAsync = async () => {
   if (!travel) return null;
 
   const laps = travel.distanceKm / EARTH_CIRCUMFERENCE_KM;
-  const last = travel.lastFlight;
 
   return (
     <div className={styles.onPaper}>
@@ -27,7 +26,6 @@ const TravelStoryAsync = async () => {
         {plural(travel.flights, 'flight')}
         {travel.firstYear ? ` since ${travel.firstYear}` : ''}, {travel.distanceKm.toLocaleString()} km in all
         {laps >= 1 ? ` (${laps.toFixed(1)} times round the Earth)` : ''}.
-        {last && ` Most recently ${last.from.city} to ${last.to.city}, ${shortDate(last.departureDate)}.`}
       </p>
     </div>
   );

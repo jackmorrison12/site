@@ -21,14 +21,11 @@ export function summariseTravel(legs: FlownLeg[]): Travel {
   const years = new Map<number, number>();
   let distance = 0;
 
-  const visit = (place: Place, date: string) => {
+  // Visit counts only, never dates: the site doesn't say when I was last anywhere.
+  const visit = (place: Place) => {
     const seen = places.get(place.iata);
-    if (seen) {
-      seen.visits += 1;
-      if (date > seen.lastVisit) seen.lastVisit = date;
-    } else {
-      places.set(place.iata, { ...place, visits: 1, lastVisit: date });
-    }
+    if (seen) seen.visits += 1;
+    else places.set(place.iata, { ...place, visits: 1 });
   };
 
   for (const leg of legs) {
@@ -38,8 +35,8 @@ export function summariseTravel(legs: FlownLeg[]): Travel {
     if (route) route.count += 1;
     else routes.set(key, { from: leg.from, to: leg.to, count: 1 });
 
-    visit(leg.from, leg.departureDate);
-    visit(leg.to, leg.departureDate);
+    visit(leg.from);
+    visit(leg.to);
     distance += distanceKm(leg.from, leg.to);
 
     const year = Number(leg.departureDate.slice(0, 4));
@@ -58,7 +55,6 @@ export function summariseTravel(legs: FlownLeg[]): Travel {
     // Busiest routes last, so they paint on top.
     routes: [...routes.values()].sort((a, b) => a.count - b.count),
     places: placeList.sort((a, b) => a.visits - b.visits),
-    lastFlight: legs[legs.length - 1] ?? null,
     byYear,
   };
 }

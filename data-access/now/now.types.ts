@@ -20,7 +20,7 @@ export type FlownLeg = {
 
 export type Route = { from: Place; to: Place; count: number };
 
-export type VisitedPlace = Place & { visits: number; lastVisit: string };
+export type VisitedPlace = Place & { visits: number };
 
 export type Travel = {
   flights: number;
@@ -30,7 +30,6 @@ export type Travel = {
   firstYear: number | null;
   routes: Route[];
   places: VisitedPlace[];
-  lastFlight: FlownLeg | null;
   /** Flights per calendar year, oldest first. */
   byYear: { year: number; flights: number }[];
 };

@@ -21,7 +21,7 @@ type Props = {
   albumsSlot: ReactNode;
   /** Server-rendered flights map and numbers for the travel story card. */
   travelSlot: ReactNode;
-  /** Server-rendered note in Claude's voice about what I'm up to right now. */
+  /** Server-rendered strip of what I'm into right now, with the poster shelf under it. */
   noteSlot: ReactNode;
   /** Server-rendered covers of this week's second and third top songs, mixed in with the photos. */
   songSlots: ReactNode[];
