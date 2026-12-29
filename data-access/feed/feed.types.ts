@@ -34,11 +34,22 @@ export type GithubMonth = {
   repos?: number;
 };
 
+export type WatchedTitle = {
+  type: 'show' | 'movie';
+  title: string;
+  /** Episodes of the show, or times the film was watched, that month. */
+  count: number;
+  slug: string | null;
+  /** A Vercel Blob copy saved by pulsar; never Trakt's own CDN. */
+  posterUrl: string | null;
+};
+
 export type TraktMonth = {
   episodes: number;
   movies: number;
   shows: number;
-  topShow?: { title: string; count: number };
+  /** The month's most watched show (by episodes) or film, with its poster if pulsar has saved one. */
+  mostWatched?: WatchedTitle;
   biggestBinge?: { title: string; count: number };
 };
 

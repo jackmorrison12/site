@@ -9,7 +9,8 @@ export type Tone = 'primary' | 'secondary';
 
 const cx = (...parts: (string | false | null | undefined)[]) => parts.filter(Boolean).join(' ');
 
-const tone = (t?: Tone) => (t === 'primary' ? styles.tonePrimary : t === 'secondary' ? styles.toneSecondary : undefined);
+const tone = (t?: Tone) =>
+  t === 'primary' ? styles.tonePrimary : t === 'secondary' ? styles.toneSecondary : undefined;
 
 /** A single big number with its label underneath. */
 export const StatTile = ({
@@ -65,11 +66,14 @@ export const ArtworkTile = ({
   title,
   note,
   imageUrl,
+  poster,
 }: {
   label: string;
   title: string;
   note: string;
   imageUrl: string | null;
+  /** A portrait film or show poster: cropped from near its top, not its middle. */
+  poster?: boolean;
 }) => {
   const [failed, setFailed] = useState(false);
   const cover = imageUrl && !failed;
@@ -79,7 +83,7 @@ export const ArtworkTile = ({
       {cover && (
         <>
           <Image
-            className={styles.artCover}
+            className={cx(styles.artCover, poster && styles.posterCover)}
             src={imageUrl}
             alt=""
             fill

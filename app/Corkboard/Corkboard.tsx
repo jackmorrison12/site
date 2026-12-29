@@ -23,6 +23,8 @@ type Props = {
   travelSlot: ReactNode;
   /** Server-rendered note in Claude's voice about what I'm up to right now. */
   noteSlot: ReactNode;
+  /** Server-rendered covers of this week's second and third top songs, mixed in with the photos. */
+  songSlots: ReactNode[];
   /** Server-rendered contribution graph shown inside the open-source story card. */
   contributionsCardSlot: ReactNode;
   /** The CartoonAvatar, pinned centre-left of the board. */
@@ -37,6 +39,18 @@ const PHOTOS: { src: typeof pic2; alt: string; caption?: string; className: stri
   { src: pic4, alt: 'Myself and some friends', className: styles.polaroid3 },
 ];
 
+const SONG_CLASSES = [styles.song1, styles.song2];
+
+const Photo = ({ photo, index }: { photo: (typeof PHOTOS)[number]; index: number }) => (
+  <div className={`${styles.polaroid} ${photo.className}`}>
+    <span className={`${styles.pin} ${PIN_COLOURS[index % PIN_COLOURS.length]}`} />
+    <div className={styles.polaroidPhoto}>
+      <Image src={photo.src} fill placeholder="blur" sizes="(max-width: 75em) 50vw, 200px" alt={photo.alt} />
+    </div>
+    {photo.caption && <span className={styles.polaroidCaption}>{photo.caption}</span>}
+  </div>
+);
+
 export const Corkboard = ({
   active,
   onSelect,
@@ -45,6 +59,7 @@ export const Corkboard = ({
   albumsSlot,
   travelSlot,
   noteSlot,
+  songSlots,
   contributionsCardSlot,
   children,
 }: Props) => {
@@ -111,14 +126,16 @@ export const Corkboard = ({
         {/* in the gap on wide boards (making way for an open story), under the intro when stacked */}
         <div className={active ? `${styles.noteWrap} ${styles.noteWrapCovered}` : styles.noteWrap}>{noteSlot}</div>
 
-        {PHOTOS.map((photo) => (
-          <div key={photo.src.src} className={`${styles.polaroid} ${photo.className}`}>
-            <span className={`${styles.pin} ${PIN_COLOURS[PHOTOS.indexOf(photo) % PIN_COLOURS.length]}`} />
-            <div className={styles.polaroidPhoto}>
-              <Image src={photo.src} fill placeholder="blur" sizes="(max-width: 75em) 50vw, 200px" alt={photo.alt} />
-            </div>
-            {photo.caption && <span className={styles.polaroidCaption}>{photo.caption}</span>}
+        {/* Songs sit between the photos: after the first one when stacked, and
+            tucked against the photo strip on the wide board. */}
+        <Photo photo={PHOTOS[0]} index={0} />
+        {songSlots.map((slot, i) => (
+          <div key={i} className={`${styles.song} ${SONG_CLASSES[i % SONG_CLASSES.length]}`}>
+            {slot}
           </div>
+        ))}
+        {PHOTOS.slice(1).map((photo, i) => (
+          <Photo key={photo.src.src} photo={photo} index={i + 1} />
         ))}
 
         <div

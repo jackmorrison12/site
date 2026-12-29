@@ -8,6 +8,7 @@ import { ClaudeNote } from './ClaudeNote/ClaudeNote';
 import { TravelStory } from './Travel/TravelStory';
 import { AlbumGrid } from './Albums/AlbumGrid';
 import { PosterShelf } from './PosterShelf/PosterShelf';
+import { SongCard } from './TopSongs/SongCard';
 
 export default function Page() {
   return (
@@ -22,6 +23,7 @@ export default function Page() {
           <PosterShelf />
         </>
       }
+      songSlots={[<SongCard key={2} rank={2} />, <SongCard key={3} rank={3} />]}
       contributionsSlot={<ContributionGraph />}
       contributionsCardSlot={<ContributionGraph variant="card" />}
       feedSlot={

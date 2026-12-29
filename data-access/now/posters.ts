@@ -9,7 +9,7 @@ import type { Poster } from './now.types';
 // only Blob URLs are ever shown. Anything else is dropped rather than loaded.
 const BLOB_HOST = /\.public\.blob\.vercel-storage\.com$/;
 
-const isBlobUrl = (url: string) => {
+export const isBlobUrl = (url: string) => {
   try {
     const u = new URL(url);
     return u.protocol === 'https:' && BLOB_HOST.test(u.hostname);

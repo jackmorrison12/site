@@ -13,6 +13,7 @@ type Props = {
   albumsSlot: ReactNode;
   travelSlot: ReactNode;
   noteSlot: ReactNode;
+  songSlots: ReactNode[];
   contributionsSlot: ReactNode;
   contributionsCardSlot: ReactNode;
   feedSlot: ReactNode;
@@ -24,6 +25,7 @@ export const HomeLayout = ({
   albumsSlot,
   travelSlot,
   noteSlot,
+  songSlots,
   contributionsSlot,
   contributionsCardSlot,
   feedSlot,
@@ -42,6 +44,7 @@ export const HomeLayout = ({
           albumsSlot={albumsSlot}
           travelSlot={travelSlot}
           noteSlot={noteSlot}
+          songSlots={songSlots}
           contributionsCardSlot={contributionsCardSlot}
         >
           <CartoonAvatar active={active} onActiveChange={setActive} contributionsSlot={contributionsSlot} />

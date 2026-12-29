@@ -78,7 +78,12 @@ const SHOWS = [
 ];
 
 export function mockTraktMonths(): Map<string, TraktMonth> {
-  type Bucket = { episodes: number; movies: number; shows: Map<string, number>; binge?: { title: string; count: number } };
+  type Bucket = {
+    episodes: number;
+    movies: number;
+    shows: Map<string, number>;
+    binge?: { title: string; count: number };
+  };
   const buckets = new Map<string, Bucket>();
 
   // Matches the real history, which starts in November 2023.
@@ -111,7 +116,9 @@ export function mockTraktMonths(): Map<string, TraktMonth> {
       episodes: b.episodes,
       movies: b.movies,
       shows: b.shows.size,
-      topShow: ranked[0] ? { title: ranked[0][0], count: ranked[0][1] } : undefined,
+      mostWatched: ranked[0]
+        ? { type: 'show', title: ranked[0][0], count: ranked[0][1], slug: null, posterUrl: null }
+        : undefined,
       biggestBinge: b.binge,
     });
   }
