@@ -234,7 +234,7 @@
     max-width: 100%;
     text-align: center;
 
-    p {
+    p:first-child {
       display: -webkit-box;
       -webkit-line-clamp: 2;
       line-clamp: 2;
