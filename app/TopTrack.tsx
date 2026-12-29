@@ -39,7 +39,7 @@ const TopTrackAsync = async ({ className }: { className?: string }) => {
     >
       <div className={styles.musicText}>
         <style>{`.music::before { background-image: url(${imageUrl})}`}</style>
-        <p className={styles.musicTitle}>Top track this week:</p>
+        <p className={styles.musicTitle}>#1 this week</p>
         <div>
           <p>{topTrack.name}</p>
           <p className={styles.musicArtist}>{topTrack.artist.name}</p>

@@ -69,7 +69,8 @@
 
 .tag {
   position: relative;
-  flex: 0 1 auto;
+  /* Tags split the string evenly, so a long title can't squeeze the others. */
+  flex: 1 1 0;
   min-width: 0;
   max-width: 13rem;
   margin-top: 14px;
