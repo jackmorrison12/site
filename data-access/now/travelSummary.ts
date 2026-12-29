@@ -52,9 +52,12 @@ export function summariseTravel(legs: FlownLeg[]): Travel {
     countries: [...new Set(placeList.map((p) => p.country))].sort(),
     cities: new Set(placeList.map((p) => `${p.city}|${p.country}`)).size,
     firstYear: byYear[0]?.year ?? null,
-    // Busiest routes last, so they paint on top.
-    routes: [...routes.values()].sort((a, b) => a.count - b.count),
-    places: placeList.sort((a, b) => a.visits - b.visits),
+    // Busiest routes last, so they paint on top. Ties go alphabetically, not in
+    // the order they were flown, so the page's markup gives no hint of the latest trip.
+    routes: [...routes.values()].sort(
+      (a, b) => a.count - b.count || `${a.from.iata}-${a.to.iata}`.localeCompare(`${b.from.iata}-${b.to.iata}`),
+    ),
+    places: placeList.sort((a, b) => a.visits - b.visits || a.iata.localeCompare(b.iata)),
     byYear,
   };
 }
