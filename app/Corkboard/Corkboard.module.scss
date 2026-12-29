@@ -591,11 +591,16 @@
 /* Stacked, a song card is a little smaller than a photo and tilts the other way. */
 .song {
   --rot: 2.5deg;
-  padding: 0 8%;
 }
 
 .song2 {
   --rot: -3deg;
+}
+
+@media (max-width: 74.99em) {
+  .song {
+    padding: 0 8%;
+  }
 }
 
 .song:empty {
@@ -635,60 +640,58 @@
     width: 33%;
   }
 
-  /* Photo strip down the right edge — the story card gets the gap beside it */
-  .musicWrap {
+  /* Photo strip down the right edge, zigzagging so this week's songs fit in
+     between the photos; the story card gets the gap beside it. Each one sits
+     a little over the one above, so lower ones stack on top. */
+  .musicWrap,
+  .polaroid1,
+  .polaroid2,
+  .polaroid3,
+  .song {
     position: absolute;
-    top: 3.5%;
+    width: 8%;
+  }
+
+  .musicWrap {
+    top: 2.5%;
     right: 1.2%;
-    width: 10%;
     --rot: 3deg;
     z-index: 2;
   }
 
   .polaroid1 {
-    position: absolute;
-    top: 30%;
-    right: 1.6%;
-    width: 10%;
+    top: 18%;
+    right: 5.4%;
     --rot: -3.5deg;
-    z-index: 2;
-  }
-
-  .polaroid2 {
-    position: absolute;
-    top: 53.5%;
-    right: 1%;
-    width: 10%;
-    --rot: 2.5deg;
-    z-index: 2;
-  }
-
-  .polaroid3 {
-    position: absolute;
-    top: 76%;
-    right: 1.8%;
-    width: 10%;
-    --rot: -2deg;
-    z-index: 2;
-  }
-
-  /* This week's #2 and #3, taped over the inner edge of the photo strip. */
-  .song {
-    position: absolute;
-    width: 7.5%;
     z-index: 3;
   }
 
   .song1 {
-    top: 45%;
-    right: 9.6%;
-    --rot: -5deg;
+    top: 34%;
+    right: 1%;
+    --rot: 4deg;
+    z-index: 4;
+  }
+
+  .polaroid2 {
+    top: 50%;
+    right: 5.2%;
+    --rot: 2.5deg;
+    z-index: 5;
   }
 
   .song2 {
-    top: 70%;
-    right: 10.2%;
-    --rot: 4deg;
+    top: 65%;
+    right: 1.4%;
+    --rot: -4deg;
+    z-index: 6;
+  }
+
+  .polaroid3 {
+    top: 80%;
+    right: 5%;
+    --rot: -2deg;
+    z-index: 7;
   }
 
   /* The reserved gap — bare cork between the avatar and the photo strip */
