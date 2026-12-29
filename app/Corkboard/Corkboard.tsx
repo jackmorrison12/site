@@ -21,8 +21,10 @@ type Props = {
   albumsSlot: ReactNode;
   /** Server-rendered flights map and numbers for the travel story card. */
   travelSlot: ReactNode;
-  /** Server-rendered strip of what I'm into right now, with the poster shelf under it. */
-  noteSlot: ReactNode;
+  /** Server-rendered strip of what I'm into right now. */
+  stripSlot: ReactNode;
+  /** Server-rendered posters of what I've watched lately. */
+  postersSlot: ReactNode;
   /** Server-rendered covers of this week's second and third top songs, mixed in with the photos. */
   songSlots: ReactNode[];
   /** Server-rendered contribution graph shown inside the open-source story card. */
@@ -58,7 +60,8 @@ export const Corkboard = ({
   musicStatsSlot,
   albumsSlot,
   travelSlot,
-  noteSlot,
+  stripSlot,
+  postersSlot,
   songSlots,
   contributionsCardSlot,
   children,
@@ -123,50 +126,54 @@ export const Corkboard = ({
           </p>
         </div>
 
-        {/* in the gap on wide boards (making way for an open story), under the intro when stacked */}
-        <div className={active ? `${styles.noteWrap} ${styles.noteWrapCovered}` : styles.noteWrap}>{noteSlot}</div>
+        {/* Wide boards: the strip runs under the intro and the posters sit to the
+            right, where an open story card lands, so both step aside for it. */}
+        <div className={active ? `${styles.stripWrap} ${styles.covered}` : styles.stripWrap}>{stripSlot}</div>
+        <div className={active ? `${styles.postersWrap} ${styles.covered}` : styles.postersWrap}>{postersSlot}</div>
 
-        {/* Songs sit between the photos: after the first one when stacked, and
-            tucked against the photo strip on the wide board. */}
-        <Photo photo={PHOTOS[0]} index={0} />
-        {songSlots.map((slot, i) => (
-          <div key={i} className={`${styles.song} ${SONG_CLASSES[i % SONG_CLASSES.length]}`}>
-            {slot}
-          </div>
-        ))}
-        {PHOTOS.slice(1).map((photo, i) => (
-          <Photo key={photo.src.src} photo={photo} index={i + 1} />
-        ))}
+        {!active && (
+          <span className={styles.gapHint} aria-hidden="true">
+            <span className={`${styles.pin} ${styles.pinWhite}`} />
+            <span className={styles.gapHintScrap}>psst… click things on the board</span>
+          </span>
+        )}
 
-        <div
-          className={styles.musicWrap}
-          role="button"
-          tabIndex={0}
-          aria-label="Music"
-          aria-expanded={active === 'headphones'}
-          data-hotspot="headphones-polaroid"
-          onClickCapture={(e) => {
-            e.preventDefault();
-            onSelect(active === 'headphones' ? null : 'headphones');
-          }}
-          onKeyDown={(e) => {
-            if (e.key === 'Enter' || e.key === ' ') {
+        {/* Three songs together and three photos together: a row each on wide
+            boards, a checkerboard when stacked (the groups vanish there). */}
+        <div className={styles.songs}>
+          <div
+            className={styles.musicWrap}
+            role="button"
+            tabIndex={0}
+            aria-label="Music"
+            aria-expanded={active === 'headphones'}
+            data-hotspot="headphones-polaroid"
+            onClickCapture={(e) => {
               e.preventDefault();
               onSelect(active === 'headphones' ? null : 'headphones');
-            }
-          }}
-        >
-          <span className={`${styles.pin} ${styles.pinBlue}`} />
-          {topTrackSlot}
+            }}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                onSelect(active === 'headphones' ? null : 'headphones');
+              }
+            }}
+          >
+            <span className={`${styles.pin} ${styles.pinBlue}`} />
+            {topTrackSlot}
+          </div>
+          {songSlots.map((slot, i) => (
+            <div key={i} className={`${styles.song} ${SONG_CLASSES[i % SONG_CLASSES.length]}`}>
+              {slot}
+            </div>
+          ))}
+        </div>
+        <div className={styles.photos}>
+          {PHOTOS.map((photo, i) => (
+            <Photo key={photo.src.src} photo={photo} index={i} />
+          ))}
         </div>
       </div>
-
-      {!active && (
-        <span className={styles.gapHint} aria-hidden="true">
-          <span className={`${styles.pin} ${styles.pinWhite}`} />
-          <span className={styles.gapHintScrap}>psst… click things on the board ☝</span>
-        </span>
-      )}
     </div>
   );
 };

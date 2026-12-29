@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { ReactNode, useEffect, useState } from 'react';
 import type { StripItem } from 'data-access/now/strip';
 import type { NowPlaying } from 'app/api/now-playing/route';
 import styles from './NowStrip.module.scss';
@@ -69,13 +69,9 @@ export const StripTags = ({ tags }: { tags: Tag[] }) => {
   if (demo) tags = demo;
   if (!playing && tags.length === 0) return null;
 
-  return (
-    <section className={styles.strip} aria-label="Lately">
-      <span className={styles.string} aria-hidden />
-      <span className={`${styles.pin} ${styles.pinLeft}`} aria-hidden />
-      <span className={`${styles.pin} ${styles.pinRight}`} aria-hidden />
-      <ul className={styles.items}>
-        {playing && (
+  const items: ReactNode[] = [
+    ...(playing
+      ? [
           <li
             key="playing"
             className={`${styles.tag} ${styles.live}`}
@@ -99,16 +95,45 @@ export const StripTags = ({ tags }: { tags: Tag[] }) => {
               <span className={styles.title}>{playing.title}</span>
             )}
             <span className={styles.artist}>{playing.artist}</span>
-          </li>
-        )}
-        {tags.map((tag) => (
-          <li key={tag.label} className={styles.tag} title={tag.title}>
-            <span className={styles.peg} aria-hidden />
-            <span className={styles.label}>{tag.label}</span>
-            <span className={styles.title}>{tag.title}</span>
-          </li>
+          </li>,
+        ]
+      : []),
+    ...tags.map((tag) => (
+      <li key={tag.label} className={styles.tag} title={tag.title}>
+        <span className={styles.peg} aria-hidden />
+        <span className={styles.label}>{tag.label}</span>
+        <span className={styles.title}>{tag.title}</span>
+      </li>
+    )),
+  ];
+
+  // Every tag hangs on a string. One string holds them all on wide screens; on
+  // phones each string holds two, so a third or fourth tag gets a string of its own.
+  const pairs = items.reduce<ReactNode[][]>((rows, item, i) => {
+    if (i % 2 === 0) rows.push([item]);
+    else rows[rows.length - 1]?.push(item);
+    return rows;
+  }, []);
+
+  return (
+    <section className={styles.strip} aria-label="Lately">
+      <div className={styles.oneString}>
+        <StringLine>{items}</StringLine>
+      </div>
+      <div className={styles.pairStrings}>
+        {pairs.map((row, i) => (
+          <StringLine key={i}>{row}</StringLine>
         ))}
-      </ul>
+      </div>
     </section>
   );
 };
+
+const StringLine = ({ children }: { children: ReactNode }) => (
+  <div className={styles.line}>
+    <span className={styles.string} aria-hidden />
+    <span className={`${styles.pin} ${styles.pinLeft}`} aria-hidden />
+    <span className={`${styles.pin} ${styles.pinRight}`} aria-hidden />
+    <ul className={styles.items}>{children}</ul>
+  </div>
+);

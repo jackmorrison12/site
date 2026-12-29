@@ -17,12 +17,8 @@ export default function Page() {
       musicStatsSlot={<MusicStats />}
       albumsSlot={<AlbumGrid />}
       travelSlot={<TravelStory />}
-      noteSlot={
-        <>
-          <NowStrip />
-          <PosterShelf />
-        </>
-      }
+      stripSlot={<NowStrip />}
+      postersSlot={<PosterShelf />}
       songSlots={[<SongCard key={2} rank={2} />, <SongCard key={3} rank={3} />]}
       contributionsSlot={<ContributionGraph />}
       contributionsCardSlot={<ContributionGraph variant="card" />}

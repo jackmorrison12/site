@@ -3,7 +3,7 @@ import { getNow } from 'data-access/now/getNow';
 import styles from './PosterShelf.module.scss';
 
 /**
- * Posters of what I've watched lately, taped to the board under Claude's note.
+ * Posters of what I've watched lately, taped to the board beside the strip.
  * The images are pulsar's Vercel Blob copies (Trakt forbids hotlinking its own),
  * and each one links to its Trakt page. Renders nothing until there are posters.
  */
@@ -18,7 +18,7 @@ const PosterShelfAsync = async () => {
   if (!posters?.length) return null;
 
   return (
-    <figure className={styles.shelf}>
+    <figure className={styles.shelf} aria-label="Lately on screen">
       <ul className={styles.row}>
         {posters.map((p) => {
           const img = (
@@ -43,7 +43,6 @@ const PosterShelfAsync = async () => {
           );
         })}
       </ul>
-      <figcaption className={styles.caption}>Lately on screen</figcaption>
     </figure>
   );
 };

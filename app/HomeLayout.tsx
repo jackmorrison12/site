@@ -12,7 +12,8 @@ type Props = {
   musicStatsSlot: ReactNode;
   albumsSlot: ReactNode;
   travelSlot: ReactNode;
-  noteSlot: ReactNode;
+  stripSlot: ReactNode;
+  postersSlot: ReactNode;
   songSlots: ReactNode[];
   contributionsSlot: ReactNode;
   contributionsCardSlot: ReactNode;
@@ -24,7 +25,8 @@ export const HomeLayout = ({
   musicStatsSlot,
   albumsSlot,
   travelSlot,
-  noteSlot,
+  stripSlot,
+  postersSlot,
   songSlots,
   contributionsSlot,
   contributionsCardSlot,
@@ -43,7 +45,8 @@ export const HomeLayout = ({
           musicStatsSlot={musicStatsSlot}
           albumsSlot={albumsSlot}
           travelSlot={travelSlot}
-          noteSlot={noteSlot}
+          stripSlot={stripSlot}
+          postersSlot={postersSlot}
           songSlots={songSlots}
           contributionsCardSlot={contributionsCardSlot}
         >

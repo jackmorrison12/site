@@ -584,8 +584,21 @@
   padding: 6px 4px;
 }
 
-.scatter .stickyIntro {
+.scatter .stickyIntro,
+.scatter .stripWrap,
+.scatter .postersWrap {
   grid-column: span 2;
+}
+
+.stripWrap:empty,
+.postersWrap:empty {
+  display: none;
+}
+
+/* The song and photo groups only exist on the wide board. */
+.songs,
+.photos {
+  display: contents;
 }
 
 /* Stacked, a song card is a little smaller than a photo and tilts the other way. */
@@ -595,6 +608,10 @@
 
 .song2 {
   --rot: -3deg;
+}
+
+.song:empty {
+  display: none;
 }
 
 @media (max-width: 74.99em) {
@@ -623,14 +640,15 @@
   }
 }
 
-.song:empty {
-  display: none;
-}
-
 /* -------------------------------------------------------------------------- */
 /*  Layout — desktop board (everything pinned in place, fits one screen)      */
 /* -------------------------------------------------------------------------- */
 
+/* The avatar and his things fill the left half. The right half is laid out on
+   a grid so things share edges and gaps: the intro note with the hint beside
+   it, the strip across the full width under them, then this week's three songs
+   over three photos on the left and the posters on the right, where a story
+   card lands when one is open. */
 @media (min-width: 75em) {
   .board {
     display: block;
@@ -639,158 +657,136 @@
     overflow: hidden;
   }
 
-  .scatter {
-    display: contents;
-  }
-
   .avatarArea {
     position: absolute;
     left: 0.5%;
     bottom: 3%;
     top: auto;
-    height: 70%;
+    height: 67%;
     width: auto;
     max-width: 50%;
   }
 
-  .stickyIntro {
+  .scatter {
     position: absolute;
-    top: 4%;
-    right: 13.5%;
-    width: 33%;
+    top: 4.5%;
+    bottom: 4%;
+    left: 54%;
+    right: 2%;
+    padding: 0;
+    grid-template-columns: repeat(10, minmax(0, 1fr));
+    grid-template-rows: repeat(4, auto);
+    align-content: space-between;
+    column-gap: 14px;
+    row-gap: 10px;
   }
 
-  /* Photo strip down the right edge, with this week's songs in a column of
-     their own just inside it, each between two photos. The story card gets the
-     gap beside them. */
-  .musicWrap,
-  .polaroid1,
-  .polaroid2,
-  .polaroid3 {
-    position: absolute;
-    width: 8.4%;
+  .scatter .stickyIntro {
+    grid-column: 1 / 8;
+    grid-row: 1;
+    align-self: start;
+    rotate: -1deg;
+  }
+
+  .gapHint {
+    display: block;
+    grid-column: 8 / 11;
+    grid-row: 1;
+    align-self: center;
+    justify-self: center;
+    position: relative;
+    pointer-events: none;
+  }
+
+  .gapHintScrap {
+    white-space: normal;
+    padding: 18px 18px 20px;
+    rotate: 3deg;
+  }
+
+  .scatter .stripWrap {
+    grid-column: 1 / 11;
+    grid-row: 2;
+  }
+
+  .scatter .postersWrap {
+    grid-column: 7 / 11;
+    grid-row: 3 / 5;
+    align-self: center;
+    --poster-cols: 2;
+  }
+
+  .covered {
+    visibility: hidden;
+  }
+
+  .songs,
+  .photos {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    grid-column: 1 / 7;
+  }
+
+  .songs {
+    grid-row: 3;
+  }
+
+  .photos {
+    grid-row: 4;
+  }
+
+  .songs > *,
+  .photos > * {
+    width: 30%;
     z-index: 2;
   }
 
-  .musicWrap {
-    top: 2.5%;
-    right: 1.2%;
-    --rot: 3deg;
-  }
-
-  .polaroid1 {
-    top: 26.5%;
-    right: 1.6%;
-    --rot: -3.5deg;
-  }
-
-  .polaroid2 {
-    top: 50.5%;
-    right: 1%;
-    --rot: 2.5deg;
-  }
-
-  .polaroid3 {
-    top: 74.5%;
-    right: 1.8%;
-    --rot: -2deg;
-  }
-
   .song {
-    position: absolute;
-    width: 6.6%;
     z-index: 3;
   }
 
+  /* A little tilt each, never the same twice in a row. */
+  .musicWrap {
+    --rot: -2.5deg;
+  }
+
   .song1 {
-    top: 38%;
-    right: 9.7%;
-    --rot: -5deg;
+    --rot: 2deg;
   }
 
   .song2 {
-    top: 65%;
-    right: 9.9%;
-    --rot: 4deg;
+    --rot: -1.5deg;
   }
 
-  /* The reserved gap — bare cork between the avatar and the photo strip */
+  .polaroid1 {
+    --rot: 2.5deg;
+  }
+
+  .polaroid2 {
+    --rot: -2deg;
+  }
+
+  .polaroid3 {
+    --rot: 1.5deg;
+  }
+
+  /* The story card lands over the posters and the right of the strip, leaving
+     the top track (its own trigger) and the avatar in view. */
   .storyCard {
     position: absolute;
-    top: 38%;
-    right: 16%;
-    width: 31.5%;
-    max-height: 58%;
+    top: 33%;
+    right: 2%;
+    width: 33%;
+    max-height: 63%;
     /* scrolling lives on .storyInner so the pushpin can poke above the card */
     display: flex;
     flex-direction: column;
     z-index: 10;
   }
 
-  .gapHint {
-    display: block;
-    position: absolute;
-    top: 55%;
-    /* sized to the text (it must not wrap), then centred on the gap: the right
-       edge lands at 67% and translateX pushes it back by half its own width */
-    right: 33%;
-    transform: translateX(50%);
-    width: max-content;
-    pointer-events: none;
-  }
-}
-
-/* -------------------------------------------------------------------------- */
-/*  The 'lately' strip and the wide travel card                               */
-/* -------------------------------------------------------------------------- */
-
-/* The 'lately' strip with the poster shelf under it. Stacked: full width under the intro. */
-.noteWrap {
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-}
-
-.scatter .noteWrap {
-  grid-column: span 2;
-}
-
-.noteWrap:empty {
-  display: none;
-}
-
-@media (min-width: 75em) {
-  /* In the gap above the hint; an open story card takes the gap, so the note
-     steps aside rather than peeking out from under it. */
-  .noteWrap {
-    position: absolute;
-    top: 33%;
-    right: 17%;
-    width: 29%;
-    z-index: 3;
-  }
-
-  .noteWrapCovered {
-    display: none;
-  }
-
-  .gapHint {
-    top: auto;
-    bottom: 9%;
-  }
-
   /* The travel card carries the map, so it takes more of the board. */
   .storyCardWide {
     width: 44%;
-    max-height: 60%;
-    top: 34%;
-  }
-}
-
-/* On a short desktop board the note and poster shelf reach down to where the
-   hint sits, so the hint steps out of the way. */
-@media (min-width: 75em) and (max-height: 860px) {
-  .gapHint {
-    display: none;
   }
 }
