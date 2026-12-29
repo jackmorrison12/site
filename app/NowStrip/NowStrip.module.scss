@@ -74,7 +74,7 @@
   min-width: 0;
   max-width: 13rem;
   margin-top: 14px;
-  padding: 10px 12px 8px;
+  padding: 10px 10px 8px;
   background: var(--paper, hsl(46, 60%, 97%));
   color: var(--ink, hsl(220, 22%, 20%));
   box-shadow: 0 5px 10px rgba(0, 0, 0, 0.26);
@@ -106,10 +106,10 @@
 
 .label {
   display: block;
-  font-size: 0.62rem;
+  font-size: 0.58rem;
   font-weight: var(--fontWeights_thick, 600);
   text-transform: uppercase;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.07em;
   opacity: 0.65;
   white-space: nowrap;
   overflow: hidden;
