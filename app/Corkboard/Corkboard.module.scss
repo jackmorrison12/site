@@ -17,16 +17,13 @@
   border: 12px solid var(--frame);
   border-radius: 8px;
   background-color: var(--cork);
-  background-image:
-    radial-gradient(circle at 20% 30%, rgba(0, 0, 0, 0.055) 0 2px, transparent 2px),
+  background-image: radial-gradient(circle at 20% 30%, rgba(0, 0, 0, 0.055) 0 2px, transparent 2px),
     radial-gradient(circle at 70% 60%, rgba(0, 0, 0, 0.05) 0 1.5px, transparent 1.5px),
     radial-gradient(circle at 45% 85%, rgba(255, 255, 255, 0.05) 0 2px, transparent 2px),
     radial-gradient(circle at 85% 15%, rgba(0, 0, 0, 0.045) 0 1.5px, transparent 1.5px),
     url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2'/><feColorMatrix type='saturate' values='0'/></filter><rect width='240' height='240' filter='url(%23n)' opacity='0.16'/></svg>");
   background-size: 90px 90px, 70px 70px, 110px 110px, 80px 80px, 240px 240px;
-  box-shadow:
-    inset 0 3px 14px rgba(0, 0, 0, 0.32),
-    inset 0 -2px 8px rgba(0, 0, 0, 0.18),
+  box-shadow: inset 0 3px 14px rgba(0, 0, 0, 0.32), inset 0 -2px 8px rgba(0, 0, 0, 0.18),
     0 12px 34px rgba(0, 0, 0, 0.18);
 }
 
@@ -131,6 +128,7 @@
   p {
     font-size: clamp(0.78rem, 1.05vw, 0.92rem);
     line-height: 1.45;
+    text-wrap: pretty;
   }
 }
 
@@ -195,7 +193,7 @@
 .music {
   display: block;
   background: var(--paper);
-  padding: 7px 7px 46px;
+  padding: 7px 7px 8px;
   box-shadow: 0 7px 16px rgba(0, 0, 0, 0.28);
   position: relative;
   color: var(--ink);
@@ -221,11 +219,9 @@
   text-align: center;
 }
 
+/* Captioned like the other two songs: rank, then a name of up to two lines. */
 .musicText {
-  position: absolute;
-  left: 8px;
-  right: 8px;
-  bottom: 4px;
+  margin-top: 4px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -239,18 +235,20 @@
     max-width: 100%;
     text-align: center;
 
-    p {
-      white-space: nowrap;
+    p:first-child {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      line-clamp: 2;
+      -webkit-box-orient: vertical;
       overflow: hidden;
-      text-overflow: ellipsis;
-      font-size: clamp(0.95rem, 1.2vw, 1.15rem);
+      font-size: clamp(0.95rem, 1.15vw, 1.1rem);
     }
   }
 }
 
 .musicTitle {
-  font-size: clamp(0.8rem, 1vw, 0.95rem);
-  opacity: 0.75;
+  font-size: clamp(0.8rem, 0.95vw, 0.92rem);
+  opacity: 0.7;
   flex: none;
   white-space: nowrap;
 }
@@ -272,10 +270,8 @@
 /* -------------------------------------------------------------------------- */
 
 .storyCard {
-  background:
-    linear-gradient(to right, transparent 0 24px, rgba(220, 80, 80, 0.35) 24px 25px, transparent 25px 100%),
-    repeating-linear-gradient(to bottom, transparent 0 27px, rgba(90, 130, 180, 0.16) 27px 28px),
-    var(--paper);
+  background: linear-gradient(to right, transparent 0 24px, rgba(220, 80, 80, 0.35) 24px 25px, transparent 25px 100%),
+    repeating-linear-gradient(to bottom, transparent 0 27px, rgba(90, 130, 180, 0.16) 27px 28px), var(--paper);
   color: var(--ink);
   padding: 22px 24px 24px 36px;
   box-shadow: 0 14px 30px rgba(0, 0, 0, 0.35);
@@ -390,7 +386,7 @@
 /* Dynamic Last.fm stats on the music card */
 .statGrid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 12px 16px;
   margin: 2px 0;
 }
@@ -509,8 +505,13 @@
   /* paper stock: faint fibre grain, plus soft shading down the long edges so
      the sheet reads as a physical thing rather than a flat swatch */
   background-color: var(--paper);
-  background-image:
-    linear-gradient(102deg, rgba(0, 0, 0, 0.05) 0%, transparent 18%, transparent 82%, rgba(0, 0, 0, 0.06) 100%),
+  background-image: linear-gradient(
+      102deg,
+      rgba(0, 0, 0, 0.05) 0%,
+      transparent 18%,
+      transparent 82%,
+      rgba(0, 0, 0, 0.06) 100%
+    ),
     url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='p'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/><feColorMatrix type='saturate' values='0'/></filter><rect width='120' height='120' filter='url(%23p)' opacity='0.09'/></svg>");
   background-size: 100% 100%, 120px 120px;
   filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.3));
@@ -578,20 +579,78 @@
 
 .scatter {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 18px 14px;
   align-items: start;
   padding: 6px 4px;
 }
 
-.scatter .stickyIntro {
+.scatter .stickyIntro,
+.scatter .stripWrap,
+.scatter .postersWrap {
   grid-column: span 2;
+}
+
+.stripWrap:empty,
+.postersWrap:empty {
+  display: none;
+}
+
+/* The song and photo groups only exist on the wide board. */
+.songs,
+.photos {
+  display: contents;
+}
+
+/* Stacked, a song card is a little smaller than a photo and tilts the other way. */
+.song {
+  --rot: 2.5deg;
+}
+
+.song2 {
+  --rot: -3deg;
+}
+
+.song:empty {
+  display: none;
+}
+
+@media (max-width: 74.99em) {
+  .song {
+    padding: 0 8%;
+  }
+
+  /* Photos and songs in a checkerboard, the songs in chart order. */
+  .polaroid1 {
+    order: 1;
+  }
+  .musicWrap {
+    order: 2;
+  }
+  .song1 {
+    order: 3;
+  }
+  .polaroid2 {
+    order: 4;
+  }
+  .polaroid3 {
+    order: 5;
+  }
+  .song2 {
+    order: 6;
+  }
 }
 
 /* -------------------------------------------------------------------------- */
 /*  Layout — desktop board (everything pinned in place, fits one screen)      */
 /* -------------------------------------------------------------------------- */
 
+/* The avatar and his things fill the left side. The right side is one grid of
+   five equal columns, so everything shares edges and gaps: the intro note with
+   the hint beside it, the strip across the full width, then this week's three
+   songs over three photos with the four posters as columns four and five of the
+   same two rows. Each row's cards are stretched to the same height, so top and
+   bottom edges line up; only the small tilts are left to chance. */
 @media (min-width: 75em) {
   .board {
     display: block;
@@ -600,86 +659,171 @@
     overflow: hidden;
   }
 
-  .scatter {
-    display: contents;
-  }
-
   .avatarArea {
     position: absolute;
     left: 0.5%;
     bottom: 3%;
     top: auto;
-    height: 70%;
+    height: 62%;
     width: auto;
     max-width: 50%;
   }
 
-  .stickyIntro {
+  .scatter {
     position: absolute;
-    top: 4%;
-    right: 13.5%;
-    width: 33%;
+    top: 4.5%;
+    bottom: 4%;
+    left: 56.5%;
+    right: 2%;
+    padding: 0;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    /* intro, spacer, strip, spacer, songs, photos: the spacers share what's left */
+    grid-template-rows: auto minmax(0, 1fr) auto minmax(0, 1fr) auto auto;
+    gap: 12px 14px;
+    align-items: stretch;
   }
 
-  /* Photo strip down the right edge — the story card gets the gap beside it */
-  .musicWrap {
-    position: absolute;
-    top: 3.5%;
-    right: 1.2%;
-    width: 10%;
-    --rot: 3deg;
+  .scatter .stickyIntro {
+    grid-column: 1 / 4;
+    grid-row: 1;
+    align-self: start;
+    rotate: -1deg;
+  }
+
+  .gapHint {
+    display: block;
+    grid-column: 4 / 6;
+    grid-row: 1;
+    align-self: center;
+    justify-self: center;
+    position: relative;
+    pointer-events: none;
+  }
+
+  .gapHintScrap {
+    white-space: normal;
+    text-wrap: balance;
+    padding: 16px 18px 18px;
+    rotate: 2.5deg;
+  }
+
+  .scatter .stripWrap {
+    grid-column: 1 / 6;
+    grid-row: 3;
+  }
+
+  .covered {
+    visibility: hidden;
+  }
+
+  /* The groups and the poster list melt into the grid so every card is a cell. */
+  .songs,
+  .photos,
+  .scatter .postersWrap,
+  .postersWrap figure,
+  .postersWrap ul {
+    display: contents;
+  }
+
+  .musicWrap,
+  .song,
+  .polaroid,
+  .postersWrap li {
     z-index: 2;
+    min-width: 0;
+  }
+
+  .musicWrap {
+    grid-area: 5 / 1;
+    display: flex;
+    flex-direction: column;
+    --rot: -1.5deg;
+  }
+
+  .musicWrap > a {
+    flex: 1;
+  }
+
+  .song {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .song > a {
+    flex: 1;
+  }
+
+  .song1 {
+    grid-area: 5 / 2;
+    --rot: 1.5deg;
+  }
+
+  .song2 {
+    grid-area: 5 / 3;
+    --rot: -1deg;
   }
 
   .polaroid1 {
-    position: absolute;
-    top: 30%;
-    right: 1.6%;
-    width: 10%;
-    --rot: -3.5deg;
-    z-index: 2;
+    grid-area: 6 / 1;
+    --rot: 1.5deg;
   }
 
   .polaroid2 {
-    position: absolute;
-    top: 53.5%;
-    right: 1%;
-    width: 10%;
-    --rot: 2.5deg;
-    z-index: 2;
+    grid-area: 6 / 2;
+    --rot: -1.5deg;
   }
 
   .polaroid3 {
-    position: absolute;
-    top: 76%;
-    right: 1.8%;
-    width: 10%;
-    --rot: -2deg;
-    z-index: 2;
+    grid-area: 6 / 3;
+    --rot: 1deg;
   }
 
-  /* The reserved gap — bare cork between the avatar and the photo strip */
+  /* Posters fill their cell (cropped a little) instead of keeping 2:3, so they
+     share the songs' and photos' edges. */
+  .postersWrap li {
+    aspect-ratio: auto;
+    rotate: 1.5deg;
+  }
+
+  .postersWrap li:nth-child(1) {
+    grid-area: 5 / 4;
+    rotate: -1.5deg;
+  }
+
+  .postersWrap li:nth-child(2) {
+    grid-area: 5 / 5;
+  }
+
+  .postersWrap li:nth-child(3) {
+    grid-area: 6 / 4;
+    rotate: 1deg;
+  }
+
+  .postersWrap li:nth-child(4) {
+    grid-area: 6 / 5;
+    rotate: -1deg;
+  }
+
+  .postersWrap li:nth-child(n + 5) {
+    display: none;
+  }
+
+  /* The story card lands over the right of the strip and the posters, leaving
+     the top track (its own trigger) and the avatar in view. */
   .storyCard {
     position: absolute;
-    top: 38%;
-    right: 16%;
-    width: 31.5%;
-    max-height: 58%;
+    top: 30%;
+    right: 2%;
+    width: 33%;
+    max-height: 66%;
     /* scrolling lives on .storyInner so the pushpin can poke above the card */
     display: flex;
     flex-direction: column;
     z-index: 10;
   }
 
-  .gapHint {
-    display: block;
-    position: absolute;
-    top: 55%;
-    /* sized to the text (it must not wrap), then centred on the gap: the right
-       edge lands at 67% and translateX pushes it back by half its own width */
-    right: 33%;
-    transform: translateX(50%);
-    width: max-content;
-    pointer-events: none;
+  /* The travel card carries the map, so it takes more of the board. */
+  .storyCardWide {
+    width: 44%;
   }
 }

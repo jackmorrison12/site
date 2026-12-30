@@ -26,6 +26,11 @@ const nextConfig = {
         protocol: 'https',
         hostname: 'pbs.twimg.com',
       },
+      {
+        // pulsar's Trakt poster copies (Trakt forbids hotlinking its own CDN)
+        protocol: 'https',
+        hostname: '*.public.blob.vercel-storage.com',
+      },
     ],
   },
 };

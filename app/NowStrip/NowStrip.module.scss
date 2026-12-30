@@ -1,0 +1,246 @@
+/* A string pinned across the cork with paper tags pegged to it. Colours are the
+   board's own paper and ink, so it reads as one more thing pinned up. */
+
+.strip {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* One string for every tag; phones swap to strings of two (see the bottom). */
+.pairStrings {
+  display: none;
+}
+
+.oneString {
+  display: contents;
+}
+
+.line {
+  position: relative;
+  padding-top: 10px;
+}
+
+/* The string sags a little between the two pins. */
+.string {
+  position: absolute;
+  top: 4px;
+  left: 2%;
+  right: 2%;
+  height: 14px;
+  border-top: 2px solid hsl(30, 28%, 30%);
+  border-radius: 50% / 100% 100% 0 0;
+  rotate: 180deg;
+  opacity: 0.85;
+}
+
+.pin {
+  position: absolute;
+  top: 0;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, hsl(0, 0%, 100%) 0 18%, hsl(355, 70%, 52%) 22% 100%);
+  box-shadow: 0 2px 3px rgba(0, 0, 0, 0.35);
+  z-index: 1;
+}
+
+.pinLeft {
+  left: 1%;
+}
+
+.pinRight {
+  right: 1%;
+}
+
+.items {
+  list-style: none;
+  margin: 0;
+  padding: 0 4%;
+  display: flex;
+  /* Every tag hangs from the string, so they never wrap to a row of their own:
+     they share the string's width, and a title too long for its tag is cut
+     short at a word with an ellipsis (the full title shows on hover). */
+  flex-wrap: nowrap;
+  justify-content: space-evenly;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.tag {
+  position: relative;
+  /* As wide as its words, shrinking only when they don't all fit, and never
+     narrower than its label (long titles and artists give way instead). */
+  flex: 0 1 auto;
+  min-width: min-content;
+  max-width: min(13rem, 34%);
+  margin-top: 14px;
+  padding: 10px 10px 8px;
+  background: var(--paper, hsl(46, 60%, 97%));
+  color: var(--ink, hsl(220, 22%, 20%));
+  box-shadow: 0 5px 10px rgba(0, 0, 0, 0.26);
+  rotate: -2deg;
+  transform-origin: 50% -14px;
+
+  &:nth-child(2n) {
+    rotate: 2.5deg;
+    margin-top: 18px;
+  }
+
+  &:nth-child(3n) {
+    rotate: -0.5deg;
+  }
+}
+
+/* A little wooden peg holding the tag to the string. */
+.peg {
+  position: absolute;
+  top: -16px;
+  left: 50%;
+  width: 8px;
+  height: 22px;
+  translate: -50% 0;
+  border-radius: 2px;
+  background: linear-gradient(to right, hsl(32, 45%, 62%), hsl(32, 40%, 50%));
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.label {
+  display: block;
+  font-size: 0.58rem;
+  font-weight: var(--fontWeights_thick, 600);
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  opacity: 0.65;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.title {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin-top: 2px;
+  font-family: var(--font-caveat), cursive;
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.05;
+  color: inherit;
+  text-decoration: none;
+  /* Words never split; anything past the second line ends in an ellipsis. */
+  overflow-wrap: normal;
+}
+
+a.title:hover {
+  text-decoration: underline;
+}
+
+.artist {
+  display: block;
+  /* never what sets the tag's narrowest width */
+  contain: inline-size;
+  font-family: var(--font-caveat), cursive;
+  font-size: 1rem;
+  opacity: 0.7;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Phones: two tags to a string, each string with its own pins. */
+@media (max-width: 30em) {
+  .oneString {
+    display: none;
+  }
+
+  .pairStrings {
+    display: contents;
+  }
+
+  .items {
+    justify-content: space-evenly;
+    gap: 8px;
+  }
+
+  .tag {
+    max-width: 48%;
+    min-width: 0;
+    padding: 8px 10px 7px;
+  }
+
+  .label {
+    font-size: 0.58rem;
+    letter-spacing: 0.08em;
+  }
+
+  .title {
+    font-size: 1.12rem;
+  }
+
+  .artist {
+    font-size: 0.92rem;
+  }
+}
+
+/* On the wide board the strip shares a row of the grid, so one line per title. */
+@media (min-width: 75em) {
+  .title {
+    -webkit-line-clamp: 1;
+    line-clamp: 1;
+  }
+}
+
+/* The live song: a green label and three bouncing bars. */
+.live .label {
+  color: hsl(145, 55%, 32%);
+  opacity: 1;
+}
+
+.bars {
+  display: inline-flex;
+  margin-right: 5px;
+  align-items: flex-end;
+  gap: 2px;
+  height: 10px;
+
+  span {
+    width: 2px;
+    height: 100%;
+    border-radius: 1px;
+    background: currentColor;
+    transform-origin: bottom;
+    animation: bounce 0.9s ease-in-out infinite;
+  }
+
+  span:nth-child(2) {
+    animation-delay: -0.3s;
+  }
+
+  span:nth-child(3) {
+    animation-delay: -0.6s;
+  }
+}
+
+@keyframes bounce {
+  0%,
+  100% {
+    transform: scaleY(0.3);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bars span {
+    animation: none;
+    transform: scaleY(0.7);
+  }
+
+  .bars span:nth-child(2) {
+    transform: scaleY(1);
+  }
+}

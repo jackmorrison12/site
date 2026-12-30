@@ -9,6 +9,12 @@ type RecentTracksRequest = {
   page?: number;
   from?: Date;
   to?: Date;
+  /**
+   * Seconds Next may reuse the response for, or 0 to always ask Last.fm. Next
+   * serves an expired entry once while it refreshes, so the homepage's live
+   * "playing now" check uses 0 and leaves sharing to the CDN.
+   */
+  revalidate?: number;
 };
 
 class LastFMError extends Error {}
@@ -73,7 +79,14 @@ const recentTracksSchema = Track.or(
     : { recenttracks: { track: [result], '@attr': { user: '', totalPages: 1, page: 1, perPage: 1, total: 1 } } },
 );
 
-export const getRecentTracks = async ({ user = 'jackmorrison12', limit, page, from, to }: RecentTracksRequest) => {
+export const getRecentTracks = async ({
+  user = 'jackmorrison12',
+  limit,
+  page,
+  from,
+  to,
+  revalidate = 60 * 3,
+}: RecentTracksRequest) => {
   const url = buildLastFmUrl('user.getrecenttracks', {
     user,
     extended: 1,
@@ -83,7 +96,7 @@ export const getRecentTracks = async ({ user = 'jackmorrison12', limit, page, fr
     to: to ? to.toISOString() : undefined,
   });
 
-  const res = await fetch(url, { next: { revalidate: 60 * 3 } });
+  const res = await fetch(url, revalidate === 0 ? { cache: 'no-store' } : { next: { revalidate } });
 
   if (!res.ok) {
     console.error(`Failed to fetch recent tracks: ${res.status} ${res.statusText} (${redactLastFmUrl(url)})`);

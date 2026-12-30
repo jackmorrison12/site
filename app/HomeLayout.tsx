@@ -10,6 +10,11 @@ import { Corkboard } from './Corkboard/Corkboard';
 type Props = {
   topTrackSlot: ReactNode;
   musicStatsSlot: ReactNode;
+  albumsSlot: ReactNode;
+  travelSlot: ReactNode;
+  stripSlot: ReactNode;
+  postersSlot: ReactNode;
+  songSlots: ReactNode[];
   contributionsSlot: ReactNode;
   contributionsCardSlot: ReactNode;
   feedSlot: ReactNode;
@@ -18,6 +23,11 @@ type Props = {
 export const HomeLayout = ({
   topTrackSlot,
   musicStatsSlot,
+  albumsSlot,
+  travelSlot,
+  stripSlot,
+  postersSlot,
+  songSlots,
   contributionsSlot,
   contributionsCardSlot,
   feedSlot,
@@ -33,6 +43,11 @@ export const HomeLayout = ({
           onSelect={setActive}
           topTrackSlot={topTrackSlot}
           musicStatsSlot={musicStatsSlot}
+          albumsSlot={albumsSlot}
+          travelSlot={travelSlot}
+          stripSlot={stripSlot}
+          postersSlot={postersSlot}
+          songSlots={songSlots}
           contributionsCardSlot={contributionsCardSlot}
         >
           <CartoonAvatar active={active} onActiveChange={setActive} contributionsSlot={contributionsSlot} />

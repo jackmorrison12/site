@@ -370,6 +370,11 @@
   object-fit: cover;
 }
 
+/* Posters are 2:3; their title art usually sits low, under the scrim anyway. */
+.posterCover {
+  object-position: 50% 22%;
+}
+
 .artScrim {
   position: absolute;
   inset: 0;

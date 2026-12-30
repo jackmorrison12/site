@@ -1,0 +1,65 @@
+.figure {
+  margin: 0;
+}
+
+.grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.tile {
+  position: relative;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 3px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.25);
+
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.2s ease;
+  }
+
+  &:hover img {
+    transform: scale(1.06);
+  }
+
+  &:hover .label {
+    opacity: 1;
+  }
+}
+
+/* Title and plays fade in over the cover on hover; on touch the alt text and
+   the grid itself carry it. */
+.label {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 16px 6px 5px;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+  color: white;
+  font-size: 0.7rem;
+  line-height: 1.2;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.plays {
+  display: block;
+  opacity: 0.8;
+}
+
+.caption {
+  margin-top: 6px;
+  font-family: var(--font-caveat), cursive;
+  font-size: 1.1rem;
+  text-align: center;
+}

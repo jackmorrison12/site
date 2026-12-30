@@ -1,9 +1,9 @@
 import { Suspense } from 'react';
 import { getTopTracks } from '../data-access/lastfm/api/getTopTracks';
-import { getTrackInfo } from '../data-access/lastfm/api/getTrackInfo';
+import { getTrackArt } from '../data-access/lastfm/trackArt';
 import styles from './Corkboard/Corkboard.module.scss';
-import { getAlbumInfo } from '../data-access/lastfm/api/getAlbumInfo';
 import Link from 'next/link';
+import { cleanTitle } from '../data-access/lastfm/cleanTitle';
 
 export const TopTrack = ({ className }: { className?: string }) => (
   <Suspense
@@ -20,7 +20,7 @@ export const TopTrack = ({ className }: { className?: string }) => (
 const TopTrackAsync = async ({ className }: { className?: string }) => {
   let topTrack = undefined;
   try {
-    topTrack = (await getTopTracks({ period: '7day', limit: 1 })).toptracks.track[0];
+    topTrack = (await getTopTracks({ period: '7day', limit: 3 })).toptracks.track[0];
   } catch {
     return (
       <Link
@@ -31,27 +31,7 @@ const TopTrackAsync = async ({ className }: { className?: string }) => {
       </Link>
     );
   }
-  let source: 'track' | 'album' | 'none' = 'none';
-  let trackInfo = undefined;
-  let albumInfo = undefined;
-  try {
-    trackInfo = await getTrackInfo({ track: topTrack.name, artist: topTrack.artist.name });
-    source = 'track';
-  } catch {
-    try {
-      albumInfo = await getAlbumInfo({ album: topTrack.name, artist: topTrack.artist.name });
-      source = 'album';
-    } catch {
-      source = 'none';
-    }
-  }
-
-  const imageUrl =
-    source == 'track'
-      ? trackInfo?.track.album?.image.extralarge
-      : source == 'album'
-      ? albumInfo?.album.image.extralarge
-      : '';
+  const imageUrl = await getTrackArt(topTrack.name, topTrack.artist.name);
 
   return (
     <Link
@@ -60,9 +40,9 @@ const TopTrackAsync = async ({ className }: { className?: string }) => {
     >
       <div className={styles.musicText}>
         <style>{`.music::before { background-image: url(${imageUrl})}`}</style>
-        <p className={styles.musicTitle}>Top track this week:</p>
+        <p className={styles.musicTitle}>#1 this week</p>
         <div>
-          <p>{topTrack.name}</p>
+          <p title={topTrack.name}>{cleanTitle(topTrack.name)}</p>
           <p className={styles.musicArtist}>{topTrack.artist.name}</p>
           <p className={styles.musicListens}>{topTrack.playcount} listens</p>
         </div>
