@@ -128,6 +128,7 @@
   p {
     font-size: clamp(0.78rem, 1.05vw, 0.92rem);
     line-height: 1.45;
+    text-wrap: pretty;
   }
 }
 
@@ -644,11 +645,12 @@
 /*  Layout — desktop board (everything pinned in place, fits one screen)      */
 /* -------------------------------------------------------------------------- */
 
-/* The avatar and his things fill the left half. The right half is laid out on
-   a grid so things share edges and gaps: the intro note with the hint beside
-   it, the strip across the full width under them, then this week's three songs
-   over three photos on the left and the posters on the right, where a story
-   card lands when one is open. */
+/* The avatar and his things fill the left side. The right side is one grid of
+   five equal columns, so everything shares edges and gaps: the intro note with
+   the hint beside it, the strip across the full width, then this week's three
+   songs over three photos with the four posters as columns four and five of the
+   same two rows. Each row's cards are stretched to the same height, so top and
+   bottom edges line up; only the small tilts are left to chance. */
 @media (min-width: 75em) {
   .board {
     display: block;
@@ -662,7 +664,7 @@
     left: 0.5%;
     bottom: 3%;
     top: auto;
-    height: 67%;
+    height: 62%;
     width: auto;
     max-width: 50%;
   }
@@ -671,18 +673,18 @@
     position: absolute;
     top: 4.5%;
     bottom: 4%;
-    left: 56%;
+    left: 56.5%;
     right: 2%;
     padding: 0;
-    grid-template-columns: repeat(10, minmax(0, 1fr));
-    grid-template-rows: repeat(4, auto);
-    align-content: space-between;
-    column-gap: 14px;
-    row-gap: 10px;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    /* intro, spacer, strip, spacer, songs, photos: the spacers share what's left */
+    grid-template-rows: auto minmax(0, 1fr) auto minmax(0, 1fr) auto auto;
+    gap: 12px 14px;
+    align-items: stretch;
   }
 
   .scatter .stickyIntro {
-    grid-column: 1 / 8;
+    grid-column: 1 / 4;
     grid-row: 1;
     align-self: start;
     rotate: -1deg;
@@ -690,7 +692,7 @@
 
   .gapHint {
     display: block;
-    grid-column: 8 / 11;
+    grid-column: 4 / 6;
     grid-row: 1;
     align-self: center;
     justify-self: center;
@@ -700,85 +702,120 @@
 
   .gapHintScrap {
     white-space: normal;
-    padding: 18px 18px 20px;
-    rotate: 3deg;
+    text-wrap: balance;
+    padding: 16px 18px 18px;
+    rotate: 2.5deg;
   }
 
   .scatter .stripWrap {
-    grid-column: 1 / 11;
-    grid-row: 2;
-  }
-
-  .scatter .postersWrap {
-    grid-column: 7 / 11;
-    grid-row: 3 / 5;
-    align-self: center;
-    --poster-cols: 2;
+    grid-column: 1 / 6;
+    grid-row: 3;
   }
 
   .covered {
     visibility: hidden;
   }
 
+  /* The groups and the poster list melt into the grid so every card is a cell. */
   .songs,
-  .photos {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    grid-column: 1 / 7;
+  .photos,
+  .scatter .postersWrap,
+  .postersWrap figure,
+  .postersWrap ul {
+    display: contents;
   }
 
-  .songs {
-    grid-row: 3;
-  }
-
-  .photos {
-    grid-row: 4;
-  }
-
-  .songs > *,
-  .photos > * {
-    width: 30%;
+  .musicWrap,
+  .song,
+  .polaroid,
+  .postersWrap li {
     z-index: 2;
+    min-width: 0;
   }
 
-  .song {
-    z-index: 3;
-  }
-
-  /* A little tilt each, never the same twice in a row. */
   .musicWrap {
-    --rot: -2.5deg;
-  }
-
-  .song1 {
-    --rot: 2deg;
-  }
-
-  .song2 {
+    grid-area: 5 / 1;
+    display: flex;
+    flex-direction: column;
     --rot: -1.5deg;
   }
 
-  .polaroid1 {
-    --rot: 2.5deg;
+  .musicWrap > a {
+    flex: 1;
   }
 
-  .polaroid2 {
-    --rot: -2deg;
+  .song {
+    display: flex;
+    flex-direction: column;
   }
 
-  .polaroid3 {
+  .song > a {
+    flex: 1;
+  }
+
+  .song1 {
+    grid-area: 5 / 2;
     --rot: 1.5deg;
   }
 
-  /* The story card lands over the posters and the right of the strip, leaving
+  .song2 {
+    grid-area: 5 / 3;
+    --rot: -1deg;
+  }
+
+  .polaroid1 {
+    grid-area: 6 / 1;
+    --rot: 1.5deg;
+  }
+
+  .polaroid2 {
+    grid-area: 6 / 2;
+    --rot: -1.5deg;
+  }
+
+  .polaroid3 {
+    grid-area: 6 / 3;
+    --rot: 1deg;
+  }
+
+  /* Posters fill their cell (cropped a little) instead of keeping 2:3, so they
+     share the songs' and photos' edges. */
+  .postersWrap li {
+    aspect-ratio: auto;
+    rotate: 1.5deg;
+  }
+
+  .postersWrap li:nth-child(1) {
+    grid-area: 5 / 4;
+    rotate: -1.5deg;
+  }
+
+  .postersWrap li:nth-child(2) {
+    grid-area: 5 / 5;
+  }
+
+  .postersWrap li:nth-child(3) {
+    grid-area: 6 / 4;
+    rotate: 1deg;
+  }
+
+  .postersWrap li:nth-child(4) {
+    grid-area: 6 / 5;
+    rotate: -1deg;
+  }
+
+  .postersWrap li:nth-child(n + 5) {
+    display: none;
+  }
+
+  /* The story card lands over the right of the strip and the posters, leaving
      the top track (its own trigger) and the avatar in view. */
   .storyCard {
     position: absolute;
-    top: 33%;
+    top: 30%;
     right: 2%;
     width: 33%;
-    max-height: 63%;
+    max-height: 66%;
     /* scrolling lives on .storyInner so the pushpin can poke above the card */
     display: flex;
     flex-direction: column;

@@ -3,6 +3,7 @@
 import { ReactNode, useEffect, useState } from 'react';
 import type { StripItem } from 'data-access/now/strip';
 import type { NowPlaying } from 'app/api/now-playing/route';
+import { cleanTitle } from 'data-access/lastfm/cleanTitle';
 import styles from './NowStrip.module.scss';
 
 /** How often an open page asks whether a song is playing, while the tab is visible. */
@@ -65,10 +66,10 @@ export const StripTags = ({ tags }: { tags: Tag[] }) => {
             </span>
             {playing.url ? (
               <a className={styles.title} href={playing.url} target="_blank" rel="noreferrer">
-                {playing.title}
+                {cleanTitle(playing.title)}
               </a>
             ) : (
-              <span className={styles.title}>{playing.title}</span>
+              <span className={styles.title}>{cleanTitle(playing.title)}</span>
             )}
             <span className={styles.artist}>{playing.artist}</span>
           </li>,

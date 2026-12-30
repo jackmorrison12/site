@@ -2,6 +2,7 @@ import { Suspense } from 'react';
 import { getTopTracks } from 'data-access/lastfm/api/getTopTracks';
 import { getTrackArt } from 'data-access/lastfm/trackArt';
 import styles from './SongCard.module.scss';
+import { cleanTitle } from 'data-access/lastfm/cleanTitle';
 
 /**
  * One of this week's top songs, taped to the board between the photos like the
@@ -48,7 +49,7 @@ const SongCardAsync = async ({ rank }: { rank: number }) => {
       </span>
       <span className={styles.caption}>
         <span className={styles.rank}>#{rank} this week</span>
-        <span className={styles.name}>{song.name}</span>
+        <span className={styles.name}>{cleanTitle(song.name)}</span>
         <span className={styles.artist}>{song.artist.name}</span>
       </span>
     </a>

@@ -3,6 +3,7 @@ import { getTopTracks } from '../data-access/lastfm/api/getTopTracks';
 import { getTrackArt } from '../data-access/lastfm/trackArt';
 import styles from './Corkboard/Corkboard.module.scss';
 import Link from 'next/link';
+import { cleanTitle } from '../data-access/lastfm/cleanTitle';
 
 export const TopTrack = ({ className }: { className?: string }) => (
   <Suspense
@@ -41,7 +42,7 @@ const TopTrackAsync = async ({ className }: { className?: string }) => {
         <style>{`.music::before { background-image: url(${imageUrl})}`}</style>
         <p className={styles.musicTitle}>#1 this week</p>
         <div>
-          <p>{topTrack.name}</p>
+          <p title={topTrack.name}>{cleanTitle(topTrack.name)}</p>
           <p className={styles.musicArtist}>{topTrack.artist.name}</p>
           <p className={styles.musicListens}>{topTrack.playcount} listens</p>
         </div>
